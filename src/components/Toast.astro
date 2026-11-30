@@ -1,0 +1,13 @@
+---
+/** Single toast element; `scripts/toast.ts` fills and shows it. */
+---
+
+<div
+  data-toast
+  role="status"
+  aria-live="polite"
+  class="invisible fixed bottom-5 left-5 z-[70] flex items-center gap-2 rounded-md border border-accent bg-[#0f172a] px-4 py-2.5 font-mono text-xs font-medium text-[#f8fafc] opacity-0 shadow-xl transition-opacity duration-150 data-[visible=true]:visible data-[visible=true]:opacity-100"
+>
+  <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+  <span data-toast-text>Copied to clipboard</span>
+</div>

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import DemosSection from '../components/DemosSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import IdentityRail from '../components/IdentityRail.astro';
+import MobileTopBar from '../components/MobileTopBar.astro';
+import OverviewSection from '../components/OverviewSection.astro';
+import ProjectDrawer from '../components/ProjectDrawer.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import StackSection from '../components/StackSection.astro';
+---
+
+<BaseLayout>
+  <!--
+    `#page` is the inert target: it is disabled while a modal (drawer or
+    command palette) is open so Tab and screen readers cannot reach it.
+  -->
+  <div id="page">
+    <MobileTopBar />
+
+    <div
+      id="layout-shell"
+      class="mx-auto flex max-w-7xl flex-col gap-12 px-6 py-10 sm:px-10 lg:flex-row lg:items-start lg:gap-20 lg:px-14 lg:py-16"
+    >
+      <IdentityRail />
+
+      <main id="editorial-stream" class="min-w-0 max-w-3xl flex-1 space-y-24">
+        <OverviewSection />
+        <ExperienceSection />
+        <ProjectsSection />
+        <DemosSection />
+        <StackSection />
+      </main>
+    </div>
+  </div>
+
+  <ProjectDrawer />
+  <CommandPalette />
+
+  <script>
+    import '../scripts/main';
+  </script>
+</BaseLayout>

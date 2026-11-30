@@ -1,0 +1,33 @@
+---
+import AnalyticsDemo from './demos/AnalyticsDemo.astro';
+import PosLedgerDemo from './demos/PosLedgerDemo.astro';
+import PrPillDemo from './demos/PrPillDemo.astro';
+---
+
+<section
+  id="demos"
+  data-section="demos"
+  data-print="hide"
+  aria-labelledby="demos-heading"
+  class="border-t border-hairline pt-16"
+>
+  <div>
+    <p class="eyebrow">04 · Interactive Demos</p>
+    <h2
+      id="demos-heading"
+      class="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+    >
+      Interactive Demos
+    </h2>
+    <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+      Live client-side slices from three tools I built—interact with the controls to inspect state
+      transitions, dual-axis SVG analytics, and double-entry ledger calculations.
+    </p>
+  </div>
+
+  <div class="mt-10 space-y-8">
+    <AnalyticsDemo />
+    <PrPillDemo />
+    <PosLedgerDemo />
+  </div>
+</section>

@@ -1,0 +1,89 @@
+---
+import { defaultPrState, prBranch, prNumber, prStates } from '../../data/pr-states';
+
+const initial = prStates.find((state) => state.id === defaultPrState) ?? prStates[0];
+---
+
+<div data-pr-demo class="overflow-hidden rounded-lg border border-hairline bg-surface">
+  <div class="flex flex-col justify-between gap-4 border-b border-hairline bg-canvas p-6 sm:flex-row sm:items-start">
+    <div class="space-y-1.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <h3 class="font-display text-lg font-bold text-ink">
+          opencode-pr-pill — Terminal PR Status Plugin
+        </h3>
+        <a
+          href="https://github.com/dondonudon/opencode-pr-pill"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs font-medium text-accent hover:underline"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="text-sm leading-relaxed text-muted">
+        Cycle through pull request states and pill density to preview how the plugin surfaces GitHub
+        CI status inside an active terminal session.
+      </p>
+    </div>
+
+    <div
+      data-control
+      role="group"
+      aria-label="Pill display density"
+      class="inline-flex shrink-0 self-start rounded-md border border-hairline bg-surface p-1"
+    >
+      <button type="button" data-density="compact" aria-pressed="true">
+        Compact
+      </button>
+      <button type="button" data-density="detailed" aria-pressed="false">
+        Detailed
+      </button>
+    </div>
+  </div>
+
+  <div class="space-y-4 p-6">
+    <div role="group" aria-label="Pull request state" class="flex flex-wrap gap-2">
+      {prStates.map((state) => (
+        <button
+          type="button"
+          data-state={state.id}
+          aria-pressed={state.id === defaultPrState ? 'true' : 'false'}
+          class="rounded-md border border-hairline bg-canvas px-3 py-1 font-mono text-xs font-medium text-muted transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:font-semibold aria-pressed:text-accent"
+        >
+          {state.buttonLabel}
+        </button>
+      ))}
+    </div>
+
+    <div class="space-y-3 rounded-md border border-terminal-line bg-terminal p-4 font-mono text-xs text-terminal-ink">
+      <div class="flex items-center justify-between border-b border-terminal-line pb-2 text-[11px] text-terminal-muted">
+        <span>opencode — zsh · {prBranch}</span>
+        <span>ESM · 0 deps</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div
+          data-pr-pill
+          data-state={defaultPrState}
+          class="inline-flex flex-wrap items-center gap-2 rounded border bg-terminal-raised px-3 py-1.5 text-xs"
+        >
+          <span class="pr-dot h-2 w-2 rounded-full" aria-hidden="true"></span>
+          <span class="font-semibold text-terminal-ink">PR #{prNumber}</span>
+          <span class="pr-status" data-pr-status aria-live="polite">
+            {initial?.label}
+          </span>
+          <span class="text-terminal-muted" data-pr-meta>
+            {initial?.compactMeta}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-3 rounded-md border border-hairline bg-canvas px-4 py-2.5">
+      <code class="font-mono text-xs font-medium text-ink">npm i opencode-pr-pill</code>
+      <button type="button" data-copy-npm class="btn btn-solid px-3 py-1 font-mono">
+        Copy
+      </button>
+    </div>
+  </div>
+</div>

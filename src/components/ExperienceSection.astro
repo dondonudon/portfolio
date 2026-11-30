@@ -1,0 +1,51 @@
+---
+import { experience } from '../data/experience';
+---
+
+<section
+  id="experience"
+  data-section="experience"
+  aria-labelledby="experience-heading"
+  class="border-t border-hairline pt-16"
+>
+  <div>
+    <p class="eyebrow">02 · Experience</p>
+    <h2
+      id="experience-heading"
+      class="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+    >
+      Work Experience
+    </h2>
+    <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+      Chronological engineering track record from December 2015 to the present.
+    </p>
+  </div>
+
+  <div class="mt-10 divide-y divide-hairline border-t border-hairline">
+    {experience.map((job) => (
+      <article class="space-y-3 py-8">
+        <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+          <h3 class="font-display text-lg font-bold text-ink">{job.company}</h3>
+          <span
+            class:list={[
+              'font-mono text-xs',
+              job.current ? 'font-medium text-accent' : 'text-muted',
+            ]}
+          >
+            {job.period} · {job.location}
+          </span>
+        </div>
+
+        <div class="text-sm font-semibold text-ink">{job.role}</div>
+
+        <p class="text-sm leading-relaxed text-muted sm:text-base">{job.summary}</p>
+
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          {job.stack.map((item) => (
+            <span class="chip">{item}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

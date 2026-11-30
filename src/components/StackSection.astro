@@ -1,0 +1,40 @@
+---
+import SiteFooter from './SiteFooter.astro';
+import { stackColumns } from '../data/stack';
+---
+
+<section
+  id="stack"
+  data-section="stack"
+  aria-labelledby="stack-heading"
+  class="border-t border-hairline pt-16"
+>
+  <div>
+    <p class="eyebrow">05 · Technical Stack</p>
+    <h2
+      id="stack-heading"
+      class="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+    >
+      Technical Stack
+    </h2>
+    <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+      Core technologies across frontend interfaces, mobile apps, backend APIs, cloud deployments,
+      and search analytics.
+    </p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 gap-8 border-t border-hairline pt-8 sm:grid-cols-2 lg:grid-cols-4">
+    {stackColumns.map((column) => (
+      <div class="space-y-3">
+        <h3 class="font-display text-sm font-bold text-ink">{column.title}</h3>
+        <div class="flex flex-wrap gap-1.5">
+          {column.items.map((item) => (
+            <span class="chip chip-roomy">{item}</span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <SiteFooter />
+</section>

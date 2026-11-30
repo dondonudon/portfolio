@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Icon-only for the mobile bar. */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<button
+  type="button"
+  data-action="toggle-theme"
+  data-theme-toggle
+  aria-pressed="false"
+  aria-label="Switch to dark mode"
+  class:list={[
+    'inline-flex items-center justify-center gap-2 border border-hairline transition-colors hover:border-accent',
+    compact
+      ? 'h-8 w-8 rounded'
+      : 'w-full rounded-md bg-canvas px-3 py-2 text-xs text-muted hover:text-ink',
+  ]}
+>
+  <Icon name="moon" class="theme-icon-moon h-3.5 w-3.5" />
+  <Icon name="sun" class="theme-icon-sun h-3.5 w-3.5" />
+  {!compact && <span data-theme-label>Switch to Dark Mode</span>}
+</button>

@@ -1,0 +1,206 @@
+---
+import { aiPromptOptions, analyticsDatasets, analyticsWindows } from '../../data/analytics';
+import { projects } from '../../data/projects';
+
+const project = projects.find((entry) => entry.id === 'geserin-ops');
+const initial = analyticsDatasets['30D'];
+
+const legendLabel = 'Avg. Google Rank (#12 → #2)';
+
+const readoutColumns = [
+  { key: 'date', label: 'Date', value: initial.dates[6], accent: false },
+  { key: 'organic', label: 'Organic Clicks', value: '3,180', accent: true },
+  { key: 'paid', label: 'Paid Clicks', value: '1,290', accent: false },
+  { key: 'rank', label: 'Avg Rank / CTR', value: '#3.1 · 5.4%', accent: true },
+  { key: 'leads', label: 'Leads', value: '214', accent: false },
+] as const;
+---
+
+<div data-analytics-demo class="overflow-hidden rounded-lg border border-hairline bg-surface">
+  <div class="flex flex-col justify-between gap-4 border-b border-hairline bg-canvas p-6 sm:flex-row sm:items-start">
+    <div class="space-y-1.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <h3 class="font-display text-lg font-bold text-ink">
+          geserin-ops — Search &amp; Ads Dashboard
+        </h3>
+        <a
+          href={project?.links?.[0]?.url ?? 'https://github.com/dondonudon/geserin-ops'}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs font-medium text-accent hover:underline"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="text-sm leading-relaxed text-muted">
+        Unifies Search Console, web analytics, and Google Ads into one daily view with an AI
+        assistant for budget and ranking diagnostics.
+      </p>
+    </div>
+
+    <div
+      data-control
+      role="group"
+      aria-label="Timeframe"
+      class="inline-flex shrink-0 self-start rounded-md border border-hairline bg-surface p-1"
+    >
+      {analyticsWindows.map((window) => (
+        <button
+          type="button"
+          data-window={window}
+          aria-pressed={window === '30D' ? 'true' : 'false'}
+        >
+          {window}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-canvas px-6 py-3">
+    <div
+      data-control="soft"
+      role="group"
+      aria-label="Channel"
+      class="flex flex-wrap items-center gap-1.5"
+    >
+      <button type="button" data-channel="all" aria-pressed="true">
+        All Traffic
+      </button>
+      <button type="button" data-channel="organic" aria-pressed="false">
+        Organic Search
+      </button>
+      <button type="button" data-channel="paid" aria-pressed="false">
+        Paid Ads
+      </button>
+    </div>
+
+    <span class="font-mono text-[11px] text-muted">
+      Hover or click bars to inspect · ← → to step
+    </span>
+  </div>
+
+  <div class="space-y-5 p-6">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-xs text-muted">
+      <span data-legend="organic" class="inline-flex items-center gap-2">
+        <span class="inline-block h-2.5 w-2.5 rounded-xs bg-accent"></span>
+        <span>Organic Clicks</span>
+      </span>
+      <span data-legend="paid" class="inline-flex items-center gap-2">
+        <span class="inline-block h-2.5 w-2.5 rounded-xs bg-[#64748b]"></span>
+        <span>Paid Clicks</span>
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="inline-block w-4 border-t-2 border-dashed border-accent"></span>
+        <span data-legend="line">{legendLabel}</span>
+      </span>
+    </div>
+
+    <div class="w-full rounded-md border border-hairline bg-canvas p-3">
+      <div
+        data-chart-frame
+        tabindex="0"
+        role="group"
+        aria-label="Search and ads chart. Use the left and right arrow keys to inspect each date."
+        class="rounded"
+      >
+        <svg
+          data-chart
+          viewBox="0 0 640 210"
+          class="h-48 w-full select-none overflow-visible sm:h-56"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <line class="chart-grid" x1="48" y1="36" x2="588" y2="36" stroke-width="1"></line>
+          <line class="chart-grid" x1="48" y1="80" x2="588" y2="80" stroke-width="1"></line>
+          <line class="chart-grid" x1="48" y1="124" x2="588" y2="124" stroke-width="1"></line>
+          <line
+            class="chart-grid-strong"
+            x1="48"
+            y1="168"
+            x2="588"
+            y2="168"
+            stroke-width="1"
+          ></line>
+
+          <g data-layer="y-left"></g>
+          <g data-layer="y-right"></g>
+          <g data-layer="highlight"></g>
+          <g data-layer="annotation"></g>
+          <g data-layer="bars"></g>
+
+          <polyline
+            data-trend-line
+            class="chart-line"
+            fill="none"
+            stroke-width="2.25"
+            stroke-dasharray="5 4"
+            points=""
+          ></polyline>
+
+          <g data-layer="nodes"></g>
+          <g data-layer="x-labels"></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 divide-y divide-hairline rounded-md border border-hairline bg-canvas sm:grid-cols-5 sm:divide-x sm:divide-y-0">
+      {readoutColumns.map((column, index) => (
+        <div class:list={['p-3', index === 4 && 'col-span-2 sm:col-span-1']}>
+          <div
+            class="font-mono text-[10px] uppercase text-muted"
+            data-readout={`${column.key}-label`}
+          >
+            {column.label}
+          </div>
+          <div
+            data-readout={column.key === 'rank' ? 'rank-ctr' : column.key}
+            class:list={[
+              'mt-0.5 font-mono text-xs font-semibold tabular-nums sm:text-sm',
+              column.accent ? 'text-accent' : 'text-ink',
+            ]}
+          >
+            {column.value}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="sr-only" aria-live="polite" data-chart-live></p>
+
+    <div class="space-y-3 rounded-md border border-hairline bg-canvas p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-mono text-xs font-semibold tracking-wider uppercase text-accent">
+          Ask the Data · AI Growth Assistant
+        </span>
+        <span class="font-mono text-[11px] text-muted">GSC + Analytics + Ads</span>
+      </div>
+
+      <div role="group" aria-label="Ask the Data prompts" class="flex flex-wrap gap-2">
+        {aiPromptOptions.map((option) => (
+          <button
+            type="button"
+            data-prompt={option.id}
+            aria-pressed={option.id === 'waste' ? 'true' : 'false'}
+            class="rounded-md border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:font-semibold aria-pressed:text-accent-ink"
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="rounded-md border-l-4 border-l-accent bg-surface p-3.5">
+        <p class="text-sm leading-relaxed text-ink">
+          <strong class="font-mono text-xs text-accent" data-ai-prefix>
+            30D Finding:
+          </strong>
+          <span data-ai-body>
+            {' '}
+            You are paying for clicks on 14 local moving keywords where your site already ranks #1
+            or #2 organically with a 7.8% CTR. Pausing paid bids on those exact queries trims weekly
+            ad spend by ~22% without losing quote leads.
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

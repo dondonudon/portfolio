@@ -1,0 +1,114 @@
+---
+import { categoryLabel, projects } from '../data/projects';
+---
+
+<div
+  data-drawer-backdrop
+  data-print="hide"
+  hidden
+  class="fixed inset-0 z-50 bg-[#0a0a0c]/70"
+  aria-hidden="true"
+></div>
+
+<aside
+  id="project-drawer"
+  data-drawer
+  data-open="false"
+  data-print="hide"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby={`drawer-title-${projects[0]?.id ?? ''}`}
+  class="fixed top-0 right-0 bottom-0 z-50 flex w-full max-w-2xl flex-col overflow-hidden border-l border-hairline bg-canvas shadow-2xl"
+>
+  <div class="flex items-center justify-between gap-4 border-b border-hairline bg-surface px-6 py-4">
+    <div class="flex items-center gap-2 font-mono text-xs font-semibold text-accent">
+      <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+      <span data-drawer-tag>Under the Hood</span>
+    </div>
+
+    <button
+      type="button"
+      data-close-drawer
+      class="rounded-md border border-hairline bg-canvas px-3 py-1.5 font-mono text-xs font-semibold text-ink transition-colors hover:border-accent"
+    >
+      Close [ESC]
+    </button>
+  </div>
+
+  <div class="flex-1 space-y-6 overflow-y-auto p-6 sm:p-8">
+    {projects.map((project, index) => (
+      <div
+        data-panel={project.id}
+        data-panel-category={categoryLabel(project.category).toUpperCase()}
+        hidden={index !== 0}
+      >
+        <div>
+          <h2 id={`drawer-title-${project.id}`} class="font-display text-2xl font-bold text-ink">
+            {project.underTheHood.title}
+          </h2>
+          <p class="mt-1 font-mono text-xs font-medium text-accent">
+            {project.underTheHood.subtitle}
+          </p>
+
+          {project.underTheHood.links.length > 0 && (
+            <div class="flex flex-wrap gap-2.5 pt-3">
+              {project.underTheHood.links.map((link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-solid font-mono"
+                >
+                  <span>{link.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div>
+          <div class="mb-2 font-mono text-xs font-semibold uppercase text-muted">
+            System Data Flow
+          </div>
+          <pre class="overflow-x-auto rounded-md border border-terminal-line bg-terminal p-4 font-mono text-xs leading-relaxed text-accent">{project.underTheHood.flow}</pre>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          <div class="rounded-md border border-hairline border-l-4 border-l-subtle bg-surface p-4">
+            <div class="font-mono text-xs font-semibold uppercase text-muted">
+              What usually goes wrong
+            </div>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">
+              {project.underTheHood.wentWrong}
+            </p>
+          </div>
+          <div class="rounded-md border border-accent border-l-4 border-l-accent bg-accent-soft/70 p-4">
+            <div class="font-mono text-xs font-semibold uppercase text-accent">How I built it</div>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink">{project.underTheHood.howBuilt}</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="mb-2 font-mono text-xs font-semibold uppercase text-accent">
+            Results &amp; Impact
+          </div>
+          <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
+            {project.underTheHood.results.map((result) => (
+              <li>{result}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="border-t border-hairline pt-4">
+          <div class="mb-2.5 font-mono text-xs font-semibold uppercase text-muted">Tech Stack</div>
+          <div class="flex flex-wrap gap-1.5">
+            {project.underTheHood.stack.map((item) => (
+              <span class="chip">{item}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</aside>

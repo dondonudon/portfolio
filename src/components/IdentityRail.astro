@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { navigation } from '../data/navigation';
+import { profile } from '../data/profile';
+---
+
+<aside
+  id="left-identity-rail"
+  data-print="hide"
+  aria-label="Engineer profile and navigation"
+  class="w-full shrink-0 space-y-7 lg:sticky lg:top-14 lg:w-[300px] lg:self-start xl:w-[320px]"
+>
+  <div class="space-y-4">
+    <div class="flex items-center justify-between gap-3">
+      <a
+        href="#overview"
+        aria-label={`${profile.name} home`}
+        class="flex h-11 w-11 items-center justify-center rounded-md bg-accent font-display text-base font-extrabold tracking-tight text-accent-ink"
+      >
+        {profile.initials}
+      </a>
+
+      <span class="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-2.5 py-1 text-[11px] font-medium text-accent">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+        <span>{profile.availability}</span>
+      </span>
+    </div>
+
+    <div>
+      <h1 class="font-display text-2xl font-extrabold tracking-tight text-ink">{profile.name}</h1>
+      <p class="mt-1 text-sm font-medium text-ink">{profile.role}</p>
+      <p class="mt-1 font-mono text-xs text-muted">{profile.location}</p>
+    </div>
+
+    <p class="text-sm leading-relaxed text-muted">{profile.railNote}</p>
+  </div>
+
+  <nav aria-label="Section navigation" class="hidden border-t border-hairline pt-5 lg:block">
+    <ul class="space-y-1.5">
+      {navigation.map((item) => (
+        <li>
+          <a
+            href={`#${item.id}`}
+            data-spy-link={item.id}
+            aria-current={item.id === 'overview' ? 'true' : 'false'}
+            class="spy-link"
+          >
+            <span>
+              {item.index} · {item.label}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="space-y-2.5 border-t border-hairline pt-5">
+    <button type="button" data-action="copy-email" class="btn btn-solid w-full">
+      <Icon name="copy" class="h-3.5 w-3.5 shrink-0" />
+      <span data-email-label>Copy Email</span>
+    </button>
+
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" data-action="print" class="btn btn-outline">
+        <Icon name="download" class="h-3.5 w-3.5 text-muted" />
+        <span>Save CV (PDF)</span>
+      </button>
+
+      <button
+        type="button"
+        data-action="open-palette"
+        title="Open command search (⌘K, Ctrl+K, or /)"
+        class="btn btn-outline font-mono"
+      >
+        <Icon name="search" class="h-3.5 w-3.5 text-muted" />
+        <span data-shortcut-label>⌘K</span>
+      </button>
+    </div>
+
+    <ThemeToggle />
+  </div>
+
+  <div class="flex items-center justify-between gap-4 border-t border-hairline pt-4 font-mono text-xs text-muted">
+    <a
+      href={profile.links.github.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
+    >
+      <Icon name="github" />
+      <span>{profile.links.github.label}</span>
+    </a>
+
+    <a
+      href={profile.links.linkedin.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
+    >
+      <Icon name="linkedin" />
+      <span>{profile.links.linkedin.label}</span>
+    </a>
+  </div>
+</aside>

@@ -1,0 +1,59 @@
+---
+import ProjectRow from './ProjectRow.astro';
+import { projectCategories, projects } from '../data/projects';
+---
+
+<section
+  id="projects"
+  data-section="projects"
+  aria-labelledby="projects-heading"
+  class="border-t border-hairline pt-16"
+>
+  <div class="space-y-4">
+    <p class="eyebrow">03 · Selected Projects</p>
+    <h2
+      id="projects-heading"
+      class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+    >
+      Selected Projects
+    </h2>
+    <p class="text-sm leading-relaxed text-muted sm:text-base">
+      Products, developer tools, and production systems I built—open{' '}
+      <strong class="font-medium text-accent">Under the Hood</strong> on any entry to inspect its
+      architecture decisions and data flow.
+    </p>
+
+    <!--
+      Filter toggle group. `aria-pressed` is both the accessible state and the
+      styling hook, so scripts only flip one attribute.
+    -->
+    <div
+      data-print="hide"
+      data-project-filter
+      role="group"
+      aria-label="Filter projects by category"
+      class="flex flex-wrap gap-2 pt-2"
+    >
+      {projectCategories.map((category) => (
+        <button
+          type="button"
+          data-filter={category.id}
+          aria-pressed={category.id === 'all' ? 'true' : 'false'}
+          aria-controls="project-list"
+          class="rounded-md border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:font-semibold aria-pressed:text-accent-ink"
+        >
+          {category.label}
+        </button>
+      ))}
+    </div>
+    <p class="sr-only" aria-live="polite" data-project-count>
+      Showing all {projects.length} projects
+    </p>
+  </div>
+
+  <div id="project-list" class="mt-8 divide-y divide-hairline border-t border-hairline">
+    {projects.map((project) => (
+      <ProjectRow project={project} />
+    ))}
+  </div>
+</section>

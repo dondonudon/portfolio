@@ -1,0 +1,51 @@
+---
+import { overview, profile } from '../data/profile';
+---
+
+<section id="overview" data-section="overview" aria-labelledby="overview-heading">
+  <!-- Print-only resume header; hidden on screen. -->
+  <div data-print="show" class="mb-6 hidden border-b border-hairline pb-4">
+    <div class="font-display text-2xl font-extrabold text-ink">
+      {profile.legalName} ({profile.name})
+    </div>
+    <div class="mt-1 font-mono text-xs text-muted">
+      {profile.role} · {profile.location} · {profile.email} · github.com/dondonudon ·
+      linkedin.com/in/prasetyo-alvianto-75262970
+    </div>
+  </div>
+
+  <p class="eyebrow">{overview.eyebrow}</p>
+
+  <h2
+    id="overview-heading"
+    class="mt-3 font-display text-3xl leading-[1.18] font-bold tracking-tight text-ink sm:text-4xl"
+  >
+    {overview.heading}
+  </h2>
+
+  <p class="mt-6 text-base leading-relaxed text-muted sm:text-lg">{overview.body}</p>
+
+  <div class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-b border-hairline py-4 font-mono text-xs text-ink">
+    {overview.facts.map((fact, index) => (
+      <>
+        {index > 0 && (
+          <span class="text-subtle" aria-hidden="true">
+            ·
+          </span>
+        )}
+        {fact.href ? (
+          <a
+            href={fact.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent hover:underline"
+          >
+            {fact.label}
+          </a>
+        ) : (
+          <span class={index === 0 ? 'font-semibold' : undefined}>{fact.label}</span>
+        )}
+      </>
+    ))}
+  </div>
+</section>

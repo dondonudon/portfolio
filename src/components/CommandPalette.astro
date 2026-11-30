@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div
+  data-palette
+  hidden
+  data-print="hide"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Command search"
+  class="fixed inset-0 z-50 flex items-start justify-center bg-[#0a0a0c]/75 px-4 pt-16 sm:pt-24"
+>
+  <div class="w-full max-w-xl overflow-hidden rounded-lg border border-ink bg-canvas shadow-2xl">
+    <div class="flex items-center gap-3 border-b border-hairline px-4 py-3.5">
+      <Icon name="search" class="h-4 w-4 shrink-0 text-accent" />
+      <input
+        data-palette-input
+        type="text"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="palette-listbox"
+        aria-autocomplete="list"
+        aria-label="Search commands"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Search sections, projects, stack filters, or actions..."
+        class="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
+      />
+      <button
+        type="button"
+        data-close-palette
+        class="rounded border border-hairline px-2 py-0.5 font-mono text-[10px] font-semibold text-muted"
+      >
+        ESC
+      </button>
+    </div>
+
+    <div
+      id="palette-listbox"
+      data-palette-results
+      role="listbox"
+      aria-label="Commands"
+      class="max-h-80 overflow-y-auto"
+    ></div>
+
+    <div class="flex items-center justify-between border-t border-hairline bg-surface px-4 py-2.5 font-mono text-[11px] text-muted">
+      <span>
+        <strong class="text-ink">↑↓</strong> Navigate · <strong class="text-ink">Enter</strong>{' '}
+        Select
+      </span>
+      <span>
+        Press <strong class="text-ink">/</strong> or <strong class="text-ink">⌘K</strong>
+      </span>
+    </div>
+  </div>
+</div>

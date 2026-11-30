@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import Toast from '../components/Toast.astro';
+import { profile, site, skills, sameAs } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props;
+
+// `site` is configured in astro.config.mjs (env-derived). Fail loudly rather
+// than emitting a canonical URL that points somewhere unintended.
+if (!Astro.site) {
+  throw new Error('astro.config.mjs must resolve a `site` origin to build canonical URLs.');
+}
+
+const origin = Astro.site.href.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = `${origin}/og.png`;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.legalName,
+  alternateName: [profile.name, 'dondonudon'],
+  url: origin,
+  jobTitle: 'Application Engineering Specialist / Tech Lead',
+  description:
+    'Frontend-focused full-stack engineer with over 10 years of experience building web applications, cross-platform mobile apps, and developer tools.',
+  email: `mailto:${profile.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Semarang',
+    addressRegion: 'Central Java',
+    addressCountry: 'ID',
+  },
+  worksFor: {
+    '@type': 'Organization',
+    name: profile.employer,
+  },
+  knowsLanguage: profile.languages,
+  knowsAbout: skills,
+  sameAs,
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content={profile.legalName} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#ffffff" data-theme-color />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.legalName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Prasetyo Alvianto — Senior Frontend & Full-Stack Engineer, Semarang, Indonesia"
+    />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Set the theme before first paint so dark mode never flashes white. -->
+    <script is:inline>
+      (() => {
+        try {
+          if (localStorage.getItem('pf-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {
+          /* storage can be unavailable in private frames */
+        }
+      })();
+    </script>
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
+  </head>
+
+  <body class="bg-canvas text-ink font-sans antialiased">
+    <a
+      href="#overview"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-canvas"
+    >
+      Skip to content
+    </a>
+
+    <slot />
+
+    <Toast />
+  </body>
+</html>
