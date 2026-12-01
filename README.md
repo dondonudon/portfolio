@@ -59,11 +59,11 @@ update a job, a project, or a stack category.
 
 The canonical origin is resolved at build time and is never committed:
 
-| Priority | Source | Use |
-| --- | --- | --- |
-| 1 | `SITE_URL` | Explicit override (staging, non-Vercel host) |
-| 2 | `VERCEL_PROJECT_PRODUCTION_URL` | Set by Vercel on every build, previews included |
-| 3 | `http://localhost:4321` | Local builds only — never emitted to a deployment |
+| Priority | Source                          | Use                                               |
+| -------- | ------------------------------- | ------------------------------------------------- |
+| 1        | `SITE_URL`                      | Explicit override (staging, non-Vercel host)      |
+| 2        | `VERCEL_PROJECT_PRODUCTION_URL` | Set by Vercel on every build, previews included   |
+| 3        | `http://localhost:4321`         | Local builds only — never emitted to a deployment |
 
 Everything else (canonical tag, OG image URL, JSON-LD `url`, `robots.txt`,
 sitemap) derives from that single `site` value. The build fails loudly if it is
