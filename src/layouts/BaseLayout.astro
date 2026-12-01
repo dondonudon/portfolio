@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Toast from '../components/Toast.astro';
 import { profile, site, skills, sameAs } from '../data/profile';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title?: string;
@@ -93,6 +94,8 @@ const personSchema = {
     </script>
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
+
+    <Analytics />
   </head>
 
   <body class="bg-canvas text-ink font-sans antialiased">

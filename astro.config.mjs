@@ -19,8 +19,7 @@ import tailwindcss from '@tailwindcss/vite';
  */
 const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site =
-  process.env.SITE_URL ??
-  (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:4321');
+  process.env.SITE_URL ?? (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:4321');
 
 export default defineConfig({
   site,
